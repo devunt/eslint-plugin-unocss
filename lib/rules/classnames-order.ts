@@ -51,8 +51,11 @@ export default ESLintUtils.RuleCreator((name) => name)({
           return aIdx - zIdx;
         });
 
-        const ast = generateTokenAST(classNames);
-        const orderedClassName = generateClassNameFromAST(ast);
+        // Only emit group syntax if the input already relies on the transformer.
+        const orderedClassName =
+          expandedClassName === sanitizedClassName
+            ? classNames.join(' ')
+            : generateClassNameFromAST(generateTokenAST(classNames));
 
         if (sanitizedClassName !== orderedClassName) {
           context.report({
